@@ -1,7 +1,7 @@
-# Specification Quality Checklist: AI Chatbot with RAG and Deterministic Customer Lookup
+# Specification Quality Checklist: AI Chatbot — Unified Retrieval with Single LLM Call
 
 **Purpose**: Validate specification completeness and quality before proceeding to planning
-**Created**: 2026-04-19
+**Created**: 2026-04-20
 **Feature**: [spec.md](../spec.md)
 
 ## Content Quality
@@ -31,6 +31,6 @@
 
 ## Notes
 
-- All 16 items passed on first validation (2026-04-19). Specification is ready for `/speckit.plan`.
-- Key refinement over previous spec (001): customer queries now explicitly use deterministic name lookup followed by AI formatting — the AI is prohibited from selecting or filtering customers (FR-003, FR-005).
-- SafeCustomer entity makes the field boundary explicit and testable.
+- All items pass. Spec is ready for `/speckit-plan`.
+- Key change from previous spec (002): no separate intent classification stage; both retrieval paths always execute; single LLM call handles context selection.
+- `source` field now supports "both" in addition to "products", "customers", null.

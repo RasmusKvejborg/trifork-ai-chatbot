@@ -53,10 +53,13 @@ app = FastAPI(title="AI Chatbot", lifespan=lifespan)
 
 @app.post("/chat", response_model=ChatResponse)
 async def chat(request: ChatRequest) -> ChatResponse:
-    return await classifier.route(
+    print(f"[REQUEST]  {request.model_dump()}", flush=True)
+    response = await classifier.route(
         query=request.query,
         client=_state["client"],
         products=_state["products"],
         product_index=_state["product_index"],
         customer_index=_state["customer_index"],
     )
+    print(f"[RESPONSE] {response.model_dump()}", flush=True)
+    return response
